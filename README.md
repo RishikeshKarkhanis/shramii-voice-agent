@@ -89,6 +89,10 @@ flowchart TD
     K --> P
 ```
 
+For detailed diagrams, including the conditional LangGraph workflow, scheduling
+algorithm, PostgreSQL ER diagram and MongoDB audit architecture, see
+[Architecture and Workflow Diagrams](docs/diagrams/README.md).
+
 ## Agent Responsibilities
 
 ### Calling Agent
@@ -229,6 +233,8 @@ shramii-voice-agent/
 ├── .streamlit/
 │   └── config.toml
 ├── docs/
+│   ├── diagrams/
+│   │   └── README.md
 │   ├── langsmith/
 │   ├── schema.sql
 │   ├── INTEGRATION_DESIGN.md
@@ -637,6 +643,18 @@ idempotency and failure recovery. These are proposed extensions rather
 than implemented live calling features.
 
 [Real-world Integration Design](docs/INTEGRATION_DESIGN.md)
+
+## Documentation
+
+- [Architecture and Workflow Diagrams](docs/diagrams/README.md)
+- [Real-world Integration Design](docs/INTEGRATION_DESIGN.md)
+- [PostgreSQL Schema](docs/schema.sql)
+- [Final Test Report](docs/TEST_REPORT.md)
+- [LangSmith Documentation](docs/langsmith/README.md)
+- [Training Dataset](data/training/customer_responses.jsonl)
+
+The architecture documentation contains five Mermaid diagrams rendered
+directly by GitHub; no separate image files are required.
 
 ## Limitations
 
