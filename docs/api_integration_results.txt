@@ -1,0 +1,68 @@
+
+=== APPLICATION HEALTH ===
+[PASS] Application is healthy
+[PASS] External services are healthy
+
+=== TOMORROW'S VISITS ===
+[PASS] Tomorrow's visits endpoint
+[PASS] 10 original appointments available
+[PASS] All appointments initially booked
+
+=== BATCH SIMULATION ===
+[PASS] Batch simulation HTTP response
+[PASS] Batch simulation successful
+
+Run ID: SIM-6F93B8B15318
+[PASS] 10 customer workflows completed
+[PASS] No failed customer workflows
+[PASS] total_confirmed == 2
+[PASS] total_cancelled == 2
+[PASS] total_rescheduled == 1
+[PASS] total_pending == 1
+[PASS] total_opted_out == 1
+[PASS] total_handoffs == 3
+[PASS] total_waitlist_allocated == 3
+
+=== TECHNICIAN SCHEDULE ===
+[PASS] Schedule endpoint successful
+[PASS] 3 technicians in final schedule
+[PASS] 11 final appointments
+[PASS] No technician double bookings
+[PASS] No duplicate visit allocations
+[PASS] Cancelled appointments excluded
+
+=== HUMAN HANDOFFS ===
+[PASS] Human handoff endpoint successful
+[PASS] 3 handoffs for current simulation
+[PASS] Urgent safety escalation exists
+[PASS] Unknown FAQ escalation exists
+[PASS] Ambiguous response escalation exists
+[PASS] Urgent handoff has high priority
+
+=== AUDIT LOGS ===
+[PASS] Audit logs endpoint successful
+[PASS] 10 calling transcripts
+[PASS] 7 detail transcripts
+[PASS] 7 extracted JSON documents
+[PASS] 10 decision logs
+[PASS] All decisions contain reasons
+[PASS] 3 persisted human handoffs
+[PASS] 3 waiting-list allocation logs
+
+=== FAILURE HANDLING ===
+[PASS] Unknown run returns HTTP 404
+[PASS] Invalid scenario returns HTTP 422
+[PASS] Unknown visit returns HTTP 404
+[PASS] Processed visit returns HTTP 409
+[PASS] Repeated batch returns HTTP 409
+[PASS] Repeated batch executes no workflows
+
+Successful simulation run: SIM-6F93B8B15318
+
+==================================================
+API INTEGRATION TEST SUMMARY
+==================================================
+Passed : 42
+Failed : 0
+Total  : 42
+==================================================

@@ -1,7 +1,7 @@
 ============================================================
 SHRAMII SIMULATION INTEGRATION VERIFICATION
 ============================================================
-Run ID: SIM-5C592E943A8F
+Run ID: SIM-6F93B8B15318
 
 1. SIMULATION REPORT
 ------------------------------------------------------------
@@ -19,17 +19,17 @@ Run ID: SIM-5C592E943A8F
 
 2. POSTGRESQL VERIFICATION
 ------------------------------------------------------------
-[FAIL] 11 active appointments in PostgreSQL
+[PASS] 11 active appointments in PostgreSQL
 [PASS] No technician double bookings
 [PASS] No duplicate active visit allocations
 [PASS] Cancelled appointments have no active slots
-[FAIL] 0 call responses persisted
-[FAIL] Call responses recorded for all 10 visits
-[FAIL] Invalid DTMF response persisted
-[FAIL] No-answer response persisted
-[FAIL] Customer opt-out preference persisted
-[FAIL] Three waiting-list customers allocated
-[FAIL] One customer remains on waiting list
+[PASS] 11 call responses persisted
+[PASS] Call responses recorded for all 10 visits
+[PASS] Invalid DTMF response persisted
+[PASS] No-answer response persisted
+[PASS] Customer opt-out preference persisted
+[PASS] Three waiting-list customers allocated
+[PASS] One customer remains on waiting list
 
 3. MONGODB VERIFICATION
 ------------------------------------------------------------
@@ -48,14 +48,14 @@ Visit 4 | ambiguous_response | normal
 Reason: Customer responses exhausted before required details could be collected
 
 Visit 6 | urgent_safety | high
-Reason: Customer reported a burning smell from the appliance.
+Reason: Burning smell reported from the AC
 
 Visit 7 | unknown_faq | normal
 Reason: FAQ answer unavailable in knowledge base
 
 
 ============================================================
-Passed: 23
-Failed: 8
+Passed: 31
+Failed: 0
 ============================================================
-INTEGRATION VERIFICATION FAILED
+ALL INTEGRATION CHECKS PASSED
