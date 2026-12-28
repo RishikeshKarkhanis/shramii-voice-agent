@@ -1,0 +1,15 @@
+{
+    "simulation_id": "SIM-32FD1E6CB29A",
+    "project": "shramii-voice-agent",
+    "trace_id": "01a2bdde-1944-7d2e-9ab5-21d83c6b24cd",
+    "root_run_id": "01a2bdde-1944-7d2e-9ab5-21d83c6b24cd",
+    "root_status": "completed",
+    "failed_run_id": "01a2bddf-00dc-7152-a7b9-b9ebe15045c0",
+    "failed_run_name": "ChatGoogleGenerativeAI",
+    "status": "failed",
+    "error_category": "rate_limit",
+    "total_spans": 362,
+    "failed_spans": 9,
+    "trace_url": "https://aws.smith.langchain.com/o/221519a2-a9e9-4d9d-881e-2b01c9e7adfc/projects/p/cfd93ee5-ea18-4e84-a169-aa79a80014e0/r/01a2bdde-1944-7d2e-9ab5-21d83c6b24cd?poll=true",
+    "failed_run_url": "https://aws.smith.langchain.com/o/221519a2-a9e9-4d9d-881e-2b01c9e7adfc/projects/p/cfd93ee5-ea18-4e84-a169-aa79a80014e0/r/01a2bddf-00dc-7152-a7b9-b9ebe15045c0?poll=true"
+}

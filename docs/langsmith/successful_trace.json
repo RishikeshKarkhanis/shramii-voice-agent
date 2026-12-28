@@ -1,0 +1,12 @@
+{
+    "simulation_id": "SIM-6F93B8B15318",
+    "trace_id": "01a2bde1-31d0-7cf6-88c9-37f7dc075915",
+    "project": "shramii-voice-agent",
+    "name": "shramii.batch_simulation",
+    "status": "success",
+    "duration_seconds": 144.16,
+    "trace_url": "https://aws.smith.langchain.com/o/221519a2-a9e9-4d9d-881e-2b01c9e7adfc/projects/p/cfd93ee5-ea18-4e84-a169-aa79a80014e0/r/01a2bde1-31d0-7cf6-88c9-37f7dc075915?poll=true",
+    "total_spans": 389,
+    "llm_calls": 19,
+    "error_spans": 0
+}

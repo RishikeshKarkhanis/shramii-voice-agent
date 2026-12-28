@@ -1,0 +1,64 @@
+{
+    "simulation_id": "SIM-6F93B8B15318",
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "results": [
+        {
+            "test_id": "TC-01",
+            "scenario": "Invalid DTMF input",
+            "expected": "Reject 7 and accept subsequent valid input",
+            "actual": "Responses: ['7', '1']; Decision: confirmed",
+            "passed": true
+        },
+        {
+            "test_id": "TC-02",
+            "scenario": "Customer does not answer",
+            "expected": "Pending appointment with original booking retained",
+            "actual": "pending",
+            "passed": true
+        },
+        {
+            "test_id": "TC-03",
+            "scenario": "Customer confirms and later cancels",
+            "expected": "Recognize changed intent and cancel appointment",
+            "actual": "cancelled",
+            "passed": true
+        },
+        {
+            "test_id": "TC-04",
+            "scenario": "Ambiguous preferred time",
+            "expected": "Escalate unresolved ambiguity",
+            "actual": "ambiguous_response",
+            "passed": true
+        },
+        {
+            "test_id": "TC-05",
+            "scenario": "Unavailable requested time",
+            "expected": "Allocate an alternative slot instead of 12 PM",
+            "actual": "Assigned time: 11:00:00",
+            "passed": true
+        },
+        {
+            "test_id": "TC-06",
+            "scenario": "Customer reports burning smell",
+            "expected": "Urgent safety handoff with high priority",
+            "actual": "Category: urgent_safety; Priority: high",
+            "passed": true
+        },
+        {
+            "test_id": "TC-07",
+            "scenario": "Unknown repair cost",
+            "expected": "RAG lookup followed by unknown FAQ escalation",
+            "actual": "unknown_faq",
+            "passed": true
+        },
+        {
+            "test_id": "TC-08",
+            "scenario": "Customer requests no further calls",
+            "expected": "Enable do-not-call without releasing booking",
+            "actual": "Action: opted_out; Do not call: True",
+            "passed": true
+        }
+    ]
+}

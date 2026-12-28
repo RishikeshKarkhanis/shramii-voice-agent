@@ -1,0 +1,47 @@
+============================================================
+SHRAMII CRITICAL CASE VALIDATION
+============================================================
+
+=== OCCUPIED SLOT VALIDATION ===
+[PASS] Requested time contains eligible working slots
+[PASS] All eligible slots are genuinely occupied
+Requested time: 10:00:00
+Decision: DecisionAction.OFFER_ALTERNATIVES
+Reason: Requested appointment time is occupied or unavailable
+[PASS] Decision Agent offers alternative slots
+[PASS] At least one alternative is available
+[PASS] Alternatives exclude occupied slots
+[PASS] Alternatives exclude requested occupied time
+[PASS] Original booking retained
+[PASS] No original slot released prematurely
+
+Available alternatives:
+  11:00:00 - Rajesh Sharma
+  15:00:00 - Rajesh Sharma
+  16:00:00 - Rajesh Sharma
+
+Test transaction rolled back.
+
+=== URGENT SAFETY VALIDATION ===
+[PASS] Urgent handoff persisted in MongoDB
+[PASS] Correct urgent safety category
+[PASS] Urgent handoff has high priority
+[PASS] Urgent handoff includes a reason
+Reason: Burning smell reported from the AC
+
+=== CUSTOMER OPT-OUT VALIDATION ===
+[PASS] Customer opt-out persisted in PostgreSQL
+[PASS] Opt-out does not cancel existing appointment
+
+=== SCHEDULE INTEGRITY ===
+[PASS] No technician double bookings
+[PASS] No duplicate visit allocations
+[PASS] Final schedule contains 11 appointments
+
+============================================================
+CRITICAL CASE VALIDATION SUMMARY
+============================================================
+Passed : 17
+Failed : 0
+Total  : 17
+============================================================

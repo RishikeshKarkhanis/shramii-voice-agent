@@ -1,0 +1,46 @@
+============================================================
+SHRAMII ASSIGNMENT TEST VERIFICATION
+============================================================
+Simulation ID: SIM-6F93B8B15318
+
+[PASS] TC-01: Invalid DTMF input
+Expected: Reject 7 and accept subsequent valid input
+Actual  : Responses: ['7', '1']; Decision: confirmed
+
+[PASS] TC-02: Customer does not answer
+Expected: Pending appointment with original booking retained
+Actual  : pending
+
+[PASS] TC-03: Customer confirms and later cancels
+Expected: Recognize changed intent and cancel appointment
+Actual  : cancelled
+
+[PASS] TC-04: Ambiguous preferred time
+Expected: Escalate unresolved ambiguity
+Actual  : ambiguous_response
+
+[PASS] TC-05: Unavailable requested time
+Expected: Allocate an alternative slot instead of 12 PM
+Actual  : Assigned time: 11:00:00
+
+[PASS] TC-06: Customer reports burning smell
+Expected: Urgent safety handoff with high priority
+Actual  : Category: urgent_safety; Priority: high
+
+[PASS] TC-07: Unknown repair cost
+Expected: RAG lookup followed by unknown FAQ escalation
+Actual  : unknown_faq
+
+[PASS] TC-08: Customer requests no further calls
+Expected: Enable do-not-call without releasing booking
+Actual  : Action: opted_out; Do not call: True
+
+============================================================
+ASSIGNMENT TEST SUMMARY
+============================================================
+Passed : 8
+Failed : 0
+Total  : 8
+============================================================
+
+Report saved: docs/assignment_test_results.json
