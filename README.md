@@ -1,4 +1,3 @@
-
 # Shramii Voice AI Agent
 
 An AI-powered appliance repair appointment management system that
@@ -22,6 +21,10 @@ Developed as part of the Shramii AI/ML Internship Assignment.
 - PostgreSQL and MongoDB integration.
 - LangSmith tracing and failure monitoring.
 - REST API with interactive Swagger documentation.
+- Interactive Streamlit operations dashboard.
+- Individual and batch customer simulations.
+- Technician-wise timetable, schedule integrity checks and CSV export.
+- Conversation audit logs, priority-based handoff monitoring and JSON export.
 
 ## Technology Stack
 
@@ -29,6 +32,9 @@ Developed as part of the Shramii AI/ML Internship Assignment.
 |---|---|
 | Programming Language | Python 3.11 |
 | Backend | FastAPI |
+| Frontend | Streamlit |
+| Data Processing and Visualization | Pandas, Streamlit |
+| HTTP Client | HTTPX |
 | LLM | Google Gemini |
 | LLM Framework | LangChain |
 | Agent Orchestration | LangGraph |
@@ -46,8 +52,14 @@ Developed as part of the Shramii AI/ML Internship Assignment.
 
 ```mermaid
 flowchart TD
-    A[FastAPI / Simulation CLI] --> B[Batch Workflow]
-    B --> C[LangGraph Customer Workflow]
+    UI[Streamlit Dashboard] --> A[FastAPI]
+    CLI[Simulation CLI] --> B[Batch Workflow]
+    A --> B
+    A --> C[LangGraph Customer Workflow]
+    A --> Q[Schedule and Audit Services]
+    Q --> N
+    Q --> O
+    B --> C
 
     C --> D[Calling Agent]
     D --> E[Detail Agent]
@@ -62,7 +74,8 @@ flowchart TD
     E --> F
     J --> F
 
-    F --> K[Batch Decision Agent]
+    F --> R[Prepared Decision]
+    R -->|Batch execution only| K[Batch Decision Agent]
     K --> L[Technician Scheduling]
     K --> M[Waiting List Allocation]
 
@@ -165,13 +178,13 @@ for the same technician slot or customer visit.
 
 MongoDB stores flexible conversation and audit records.
 
-Collections:
+Stored document types:
 
-- call_transcripts
-- extracted_details
-- decision_logs
-- human_handoffs
-- waiting_list_logs
+- Calling and detail conversation transcripts.
+- Structured extraction results.
+- Decision logs (`decision_logs`).
+- Human handoff records.
+- Waiting-list interaction logs.
 
 MongoDB was selected because conversation transcripts,
 structured extraction results and decision metadata can
@@ -202,9 +215,23 @@ shramii-voice-agent/
 │   ├── training/
 │   ├── seed_data.json
 │   └── scenarios.json
+├── frontend/
+│   ├── components/
+│   │   └── common.py
+│   ├── views/
+│   │   ├── overview.py
+│   │   ├── simulation.py
+│   │   ├── schedule.py
+│   │   └── audit.py
+│   ├── api_client.py
+│   ├── config.py
+│   └── app.py
+├── .streamlit/
+│   └── config.toml
 ├── docs/
 │   ├── langsmith/
 │   ├── schema.sql
+│   ├── INTEGRATION_DESIGN.md
 │   └── TEST_REPORT.md
 ├── scripts/
 ├── tests/
@@ -221,10 +248,13 @@ shramii-voice-agent/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone YOUR_REPOSITORY_URL
 
 cd shramii-voice-agent
 ```
+
+Replace `YOUR_REPOSITORY_URL` with the actual GitHub repository URL.
+For a private repository, ensure the reviewer has access.
 
 ### 2. Create a virtual environment
 
@@ -273,6 +303,8 @@ EMBEDDING_MODEL=models/gemini-embedding-001
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY=your_langsmith_api_key
 LANGSMITH_PROJECT=shramii-voice-agent
+
+API_BASE_URL=http://127.0.0.1:8000/api
 ```
 
 Configure LANGSMITH_ENDPOINT if required by your
@@ -336,6 +368,41 @@ http://127.0.0.1:8000/redoc
 
 The application is intended for local demonstration
 with a single server worker.
+
+### Option 3: Streamlit Dashboard
+
+Start the backend in one terminal:
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Activate the virtual environment in a second terminal and run:
+
+```bash
+streamlit run frontend/app.py
+```
+
+Open http://127.0.0.1:8501.
+
+The dashboard provides five operational views:
+
+| View | Purpose |
+|---|---|
+| Overview | Appointment statistics, technician workloads and service health |
+| Customer Simulation | Individual customer workflow preview |
+| Batch Simulation | Default scenario execution with eligibility checks |
+| Technician Schedule | Timetable, integrity checks and CSV export |
+| Audit & Handoffs | Historical run logs, transcripts, decisions and escalation queue |
+
+The frontend communicates with FastAPI through REST APIs. Agent logic,
+database operations and scheduling remain in the backend.
+
+**Important:** Run the default batch through the CLI, API or dashboard,
+not all three on the same dataset. Batch execution changes appointment
+records. Individual simulations may also persist call responses and opt-outs.
+Use fresh mock data for each independent demonstration. The readiness check
+is advisory; the backend remains authoritative. No automatic reset is performed.
 
 ## API Endpoints
 
@@ -465,7 +532,8 @@ python -m scripts.test_api_integration
 ```
 
 The recorded successful integration run passed all
-42 live API checks.
+42 live API checks. These are historical results, not a claim that
+subsequent frontend changes have been fully regression-tested.
 
 ### Mandatory Assignment Scenarios
 
@@ -484,7 +552,7 @@ Detailed test evidence:
 
 - [Final Test Report](docs/TEST_REPORT.md)
 - [API Integration Results](docs/api_integration_results.txt)
-- [Assignment Test Results](docs/assignment_test_results.txt)
+- [Assignment Test Results](docs/assignment_test_results.json)
 - [Critical Case Results](docs/critical_case_results.txt)
 - [Database Verification](docs/integration_test_results.txt)
 
@@ -507,13 +575,7 @@ db.decision_logs.find({
 })
 ```
 
-Pending escalation queue:
-
-```javascript
-db.human_handoffs.find({
-    status: "pending"
-})
-```
+Pending escalations can also be retrieved through `GET /api/handoffs`.
 
 ## LangSmith Observability
 
@@ -567,6 +629,15 @@ Historical MongoDB audit records are retained.
 Do not reset a database containing important records
 or evidence required for an existing simulation.
 
+## Integration Design
+
+The proposed real-world integration covers outbound telephony, DTMF and
+speech processing, webhook APIs, database integration, security,
+idempotency and failure recovery. These are proposed extensions rather
+than implemented live calling features.
+
+[Real-world Integration Design](docs/INTEGRATION_DESIGN.md)
+
 ## Limitations
 
 - Customer calls are simulated using text responses.
@@ -578,6 +649,10 @@ or evidence required for an existing simulation.
 - The API is intended for local demonstration and does
   not implement production authentication.
 - Simulation locking and LLM rate limiting are process-local.
+- The dashboard is intended for local use with mock customer data; exports
+  may include customer addresses and landmarks.
+- Dashboard integrity checks inspect the returned active schedule and do
+  not replace database constraints.
 - PostgreSQL and MongoDB writes are not covered by a
   distributed transaction.
 - The small training dataset is intended for demonstration,
@@ -587,7 +662,9 @@ or evidence required for an existing simulation.
 
 - Real telephony integration with customer consent.
 - Speech-to-text and text-to-speech support.
-- Technician and human operator dashboards.
+- Technician authentication and dedicated operator accounts.
+- Human handoff resolution and case management.
+- Real-time dashboard updates.
 - Authentication and role-based access control.
 - Background job processing.
 - Distributed rate limiting.
