@@ -47,6 +47,24 @@ def create_indexes():
         [("status", ASCENDING), ("priority", ASCENDING), ("created_at", ASCENDING)]
     )
 
+    # ======================================
+    # WAITING LIST LOGS (NEW)
+    # ======================================
+
+    waiting_list_logs = get_collection("waiting_list_logs")
+
+    waiting_list_logs.create_index(
+        [("run_id", ASCENDING), ("waiting_list_id", ASCENDING)]
+    )
+
+    waiting_list_logs.create_index(
+        [("customer_id", ASCENDING), ("created_at", DESCENDING)]
+    )
+
+    waiting_list_logs.create_index(
+        [("human_handoff", ASCENDING), ("created_at", DESCENDING)]
+    )
+
     print("MongoDB indexes created successfully!")
 
 

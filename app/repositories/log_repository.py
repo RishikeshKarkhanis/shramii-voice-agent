@@ -5,6 +5,7 @@ from app.schemas.documents import (
     ExtractedDetails,
     DecisionLog,
     HumanHandoff,
+    WaitingListLog,
 )
 
 
@@ -13,59 +14,88 @@ class LogRepository:
     def __init__(self):
 
         self.transcripts = get_collection("call_transcripts")
-
         self.extracted_details = get_collection("extracted_details")
-
         self.decisions = get_collection("decision_logs")
-
         self.handoffs = get_collection("human_handoffs")
-
-    # ======================================
-    # SAVE DOCUMENTS
-    # ======================================
-
-    def save_transcript(self, transcript: CallTranscript) -> str:
-
-        result = self.transcripts.insert_one(transcript.model_dump())
-
-        return str(result.inserted_id)
-
-    def save_extracted_details(self, details: ExtractedDetails) -> str:
-
-        result = self.extracted_details.insert_one(details.model_dump())
-
-        return str(result.inserted_id)
-
-    def save_decision(self, decision: DecisionLog) -> str:
-
-        result = self.decisions.insert_one(decision.model_dump())
-
-        return str(result.inserted_id)
-
-    def save_handoff(self, handoff: HumanHandoff) -> str:
-
-        result = self.handoffs.insert_one(handoff.model_dump())
-
-        return str(result.inserted_id)
+        self.waiting_list_logs = get_collection("waiting_list_logs")
 
     # ======================================
     # SERIALIZATION
     # ======================================
 
     @staticmethod
-    def serialize(document: dict) -> dict:
+    def serialize(document):
 
-        return {**document, "_id": str(document["_id"])}
+        if document is None:
+            return None
+
+        document["_id"] = str(document["_id"])
+
+        return document
 
     # ======================================
-    # RETRIEVE LOGS
+    # SAVE CALL TRANSCRIPT
+    # ======================================
+
+    def save_transcript(self, document: CallTranscript) -> str:
+
+        result = self.transcripts.insert_one(document.model_dump())
+
+        return str(result.inserted_id)
+
+    # ======================================
+    # SAVE EXTRACTED DETAILS
+    # ======================================
+
+    def save_extracted_details(self, document: ExtractedDetails) -> str:
+
+        result = self.extracted_details.insert_one(document.model_dump())
+
+        return str(result.inserted_id)
+
+    # ======================================
+    # SAVE DECISION LOG
+    # ======================================
+
+    def save_decision(self, document: DecisionLog) -> str:
+
+        result = self.decisions.insert_one(document.model_dump())
+
+        return str(result.inserted_id)
+
+    # ======================================
+    # SAVE HUMAN HANDOFF
+    # ======================================
+
+    def save_handoff(self, document: HumanHandoff) -> str:
+
+        result = self.handoffs.insert_one(document.model_dump())
+
+        return str(result.inserted_id)
+
+    # ======================================
+    # SAVE WAITING LIST LOG
+    # ======================================
+
+    def save_waiting_list_log(self, document: WaitingListLog) -> str:
+
+        result = self.waiting_list_logs.insert_one(document.model_dump())
+
+        return str(result.inserted_id)
+
+    # ======================================
+    # RETRIEVE CALL TRANSCRIPTS
     # ======================================
 
     def get_transcripts(self, run_id: str) -> list[dict]:
 
         documents = self.transcripts.find({"run_id": run_id}).sort("created_at", 1)
 
-        return [self.serialize(doc) for doc in documents]
+        return [self.serialize(document) for document in documents]
+
+    # ======================================
+    # RETRIEVE EXTRACTED DETAILS
+    # ======================================
 
     def get_extracted_details(self, run_id: str) -> list[dict]:
 
@@ -73,13 +103,33 @@ class LogRepository:
             "created_at", 1
         )
 
-        return [self.serialize(doc) for doc in documents]
+        return [self.serialize(document) for document in documents]
+
+    # ======================================
+    # RETRIEVE DECISIONS
+    # ======================================
 
     def get_decisions(self, run_id: str) -> list[dict]:
 
         documents = self.decisions.find({"run_id": run_id}).sort("created_at", 1)
 
-        return [self.serialize(doc) for doc in documents]
+        return [self.serialize(document) for document in documents]
+
+    # ======================================
+    # RETRIEVE WAITING LIST LOGS
+    # ======================================
+
+    def get_waiting_list_logs(self, run_id: str) -> list[dict]:
+
+        documents = self.waiting_list_logs.find({"run_id": run_id}).sort(
+            "created_at", 1
+        )
+
+        return [self.serialize(document) for document in documents]
+
+    # ======================================
+    # RETRIEVE PENDING HUMAN HANDOFFS
+    # ======================================
 
     def get_pending_handoffs(self) -> list[dict]:
 
@@ -87,7 +137,11 @@ class LogRepository:
             [("priority", 1), ("created_at", 1)]
         )
 
-        return [self.serialize(doc) for doc in documents]
+        return [self.serialize(document) for document in documents]
+
+    # ======================================
+    # RETRIEVE COMPLETE RUN LOGS
+    # ======================================
 
     def get_run_logs(self, run_id: str) -> dict:
 
@@ -98,5 +152,6 @@ class LogRepository:
             "transcripts": self.get_transcripts(run_id),
             "extracted_details": self.get_extracted_details(run_id),
             "decisions": self.get_decisions(run_id),
-            "handoffs": [self.serialize(doc) for doc in handoffs],
+            "waiting_list_logs": self.get_waiting_list_logs(run_id),
+            "human_handoffs": [self.serialize(document) for document in handoffs],
         }

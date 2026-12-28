@@ -110,3 +110,16 @@ class HumanHandoff(BaseDocument):
     resolved_at: datetime | None = None
 
     resolution: str | None = None
+
+
+class WaitingListLog(BaseModel):
+    run_id: str
+    waiting_list_id: int
+    customer_id: int
+    visit_id: int | None = None
+    raw_response: str | None = None
+    decision: str
+    reason: str
+    human_handoff: bool = False
+    metadata: dict[str, Any] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=utc_now)
