@@ -1,0 +1,86 @@
+{
+  "name": "Shramii Default Simulation",
+
+  "visits": [
+    {
+      "visit_id": 1,
+      "scenario": "invalid_key",
+      "call_responses": ["7", "1"],
+      "detail_responses": ["Mera AC cooling nahi kar raha hai.", "C21 Mall ke paas.", "Subah 9 baje theek hai."]
+    },
+    {
+      "visit_id": 2,
+      "scenario": "no_answer",
+      "call_responses": [null],
+      "detail_responses": []
+    },
+    {
+      "visit_id": 3,
+      "scenario": "changed_intent",
+      "call_responses": ["1"],
+      "detail_responses": ["Actually, I will not be home.", "Please cancel my appointment."]
+    },
+    {
+      "visit_id": 4,
+      "scenario": "ambiguous_time",
+      "call_responses": ["3"],
+      "detail_responses": ["My refrigerator is not cooling.", "Near Main Market.", "Come sometime after lunch, maybe.", "I am not sure about the exact time."]
+    },
+    {
+      "visit_id": 5,
+      "scenario": "occupied_slot",
+      "call_responses": ["3"],
+      "detail_responses": ["My washing machine is leaking.", "Near Annapurna Temple.", "I want the 2 PM slot."],
+      "alternative_responses": ["3 PM works for me."]
+    },
+    {
+      "visit_id": 6,
+      "scenario": "urgent_safety",
+      "call_responses": ["1"],
+      "detail_responses": ["AC se jalne ki smell aa rahi hai."]
+    },
+    {
+      "visit_id": 7,
+      "scenario": "unknown_repair_cost",
+      "call_responses": ["1"],
+      "detail_responses": ["Exactly how much will it cost to replace my microwave control board?"]
+    },
+    {
+      "visit_id": 8,
+      "scenario": "opt_out",
+      "call_responses": ["Do not call me again."],
+      "detail_responses": []
+    },
+    {
+      "visit_id": 9,
+      "scenario": "normal_confirmation",
+      "call_responses": ["1"],
+      "detail_responses": ["My washing machine is not draining water.", "Near Rau Circle.", "2 PM is fine."]
+    },
+    {
+      "visit_id": 10,
+      "scenario": "normal_cancellation",
+      "call_responses": ["2"],
+      "detail_responses": []
+    }
+  ],
+
+  "waiting_list_responses": [
+    {
+      "waiting_list_id": 1,
+      "response": "Yes, 9 AM works for me."
+    },
+    {
+      "waiting_list_id": 2,
+      "response": "Yes, I can accept the available slot."
+    },
+    {
+      "waiting_list_id": 3,
+      "response": "Yes, 10 AM works for me."
+    },
+    {
+      "waiting_list_id": 4,
+      "response": "Yes, I am available."
+    }
+  ]
+}

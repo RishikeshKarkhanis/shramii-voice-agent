@@ -1,0 +1,280 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "name": "Rahul Sharma",
+      "phone": "MOCK-0001",
+      "address": "Vijay Nagar, Indore",
+      "landmark": "Near C21 Mall"
+    },
+    {
+      "id": 2,
+      "name": "Priya Verma",
+      "phone": "MOCK-0002",
+      "address": "Palasia, Indore",
+      "landmark": "Near Palasia Square"
+    },
+    {
+      "id": 3,
+      "name": "Amit Jain",
+      "phone": "MOCK-0003",
+      "address": "Scheme 78, Indore",
+      "landmark": "Near Brilliant Convention Centre"
+    },
+    {
+      "id": 4,
+      "name": "Neha Gupta",
+      "phone": "MOCK-0004",
+      "address": "Sudama Nagar, Indore",
+      "landmark": "Near Main Market"
+    },
+    {
+      "id": 5,
+      "name": "Vikas Patel",
+      "phone": "MOCK-0005",
+      "address": "Annapurna Road, Indore",
+      "landmark": "Near Annapurna Temple"
+    },
+    {
+      "id": 6,
+      "name": "Sneha Joshi",
+      "phone": "MOCK-0006",
+      "address": "Bhawarkua, Indore",
+      "landmark": "Near Bhawarkua Square"
+    },
+    {
+      "id": 7,
+      "name": "Rohit Mishra",
+      "phone": "MOCK-0007",
+      "address": "Rajendra Nagar, Indore",
+      "landmark": "Near Railway Station"
+    },
+    {
+      "id": 8,
+      "name": "Pooja Singh",
+      "phone": "MOCK-0008",
+      "address": "Nipania, Indore",
+      "landmark": "Near Main Road"
+    },
+    {
+      "id": 9,
+      "name": "Karan Mehta",
+      "phone": "MOCK-0009",
+      "address": "Rau, Indore",
+      "landmark": "Near Rau Circle"
+    },
+    {
+      "id": 10,
+      "name": "Anjali Rao",
+      "phone": "MOCK-0010",
+      "address": "Bengali Square, Indore",
+      "landmark": "Near Main Square"
+    },
+    {
+      "id": 11,
+      "name": "Manish Soni",
+      "phone": "MOCK-0011",
+      "address": "LIG Colony, Indore",
+      "landmark": "Near LIG Square"
+    },
+    {
+      "id": 12,
+      "name": "Kavita Yadav",
+      "phone": "MOCK-0012",
+      "address": "Tilak Nagar, Indore",
+      "landmark": "Near Community Hall"
+    },
+    {
+      "id": 13,
+      "name": "Aditya Kulkarni",
+      "phone": "MOCK-0013",
+      "address": "Mahalaxmi Nagar, Indore",
+      "landmark": "Near Garden"
+    },
+    {
+      "id": 14,
+      "name": "Shreya Deshmukh",
+      "phone": "MOCK-0014",
+      "address": "Scheme 140, Indore",
+      "landmark": "Near Main Market"
+    }
+  ],
+
+  "technicians": [
+    {
+      "id": 1,
+      "name": "Rajesh Sharma",
+      "phone": "MOCK-TECH-001",
+      "specialization": "AC, Refrigerator",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "name": "Amit Verma",
+      "phone": "MOCK-TECH-002",
+      "specialization": "Washing Machine, Microwave",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "name": "Suresh Patel",
+      "phone": "MOCK-TECH-003",
+      "specialization": "General",
+      "is_active": true
+    }
+  ],
+
+  "slot_config": {
+    "start_hour": 9,
+    "end_hour": 18,
+    "duration_minutes": 60,
+    "unavailable_slots": [
+      {
+        "technician_id": 1,
+        "start_time": "12:00"
+      },
+      {
+        "technician_id": 1,
+        "start_time": "13:00"
+      },
+      {
+        "technician_id": 1,
+        "start_time": "17:00"
+      },
+      {
+        "technician_id": 2,
+        "start_time": "12:00"
+      },
+      {
+        "technician_id": 2,
+        "start_time": "13:00"
+      },
+      {
+        "technician_id": 3,
+        "start_time": "12:00"
+      },
+      {
+        "technician_id": 3,
+        "start_time": "13:00"
+      },
+      {
+        "technician_id": 3,
+        "start_time": "17:00"
+      }
+    ]
+  },
+
+  "visits": [
+    {
+      "id": 1,
+      "customer_id": 1,
+      "appliance": "AC",
+      "problem": "Not cooling",
+      "preferred_time": "09:00",
+      "technician_id": 1
+    },
+    {
+      "id": 2,
+      "customer_id": 2,
+      "appliance": "Washing Machine",
+      "problem": "Drum not rotating",
+      "preferred_time": "09:00",
+      "technician_id": 2
+    },
+    {
+      "id": 3,
+      "customer_id": 3,
+      "appliance": "Microwave",
+      "problem": "Not heating",
+      "preferred_time": "09:00",
+      "technician_id": 3
+    },
+    {
+      "id": 4,
+      "customer_id": 4,
+      "appliance": "Refrigerator",
+      "problem": "Insufficient cooling",
+      "preferred_time": "10:00",
+      "technician_id": 1
+    },
+    {
+      "id": 5,
+      "customer_id": 5,
+      "appliance": "Washing Machine",
+      "problem": "Water leakage",
+      "preferred_time": "10:00",
+      "technician_id": 2
+    },
+    {
+      "id": 6,
+      "customer_id": 6,
+      "appliance": "AC",
+      "problem": "Unusual noise",
+      "preferred_time": "10:00",
+      "technician_id": 3
+    },
+    {
+      "id": 7,
+      "customer_id": 7,
+      "appliance": "Microwave",
+      "problem": "Display not working",
+      "preferred_time": "11:00",
+      "technician_id": 2
+    },
+    {
+      "id": 8,
+      "customer_id": 8,
+      "appliance": "AC",
+      "problem": "Water dripping",
+      "preferred_time": "14:00",
+      "technician_id": 1
+    },
+    {
+      "id": 9,
+      "customer_id": 9,
+      "appliance": "Washing Machine",
+      "problem": "Not draining water",
+      "preferred_time": "14:00",
+      "technician_id": 2
+    },
+    {
+      "id": 10,
+      "customer_id": 10,
+      "appliance": "Refrigerator",
+      "problem": "Excessive frost",
+      "preferred_time": "14:00",
+      "technician_id": 3
+    }
+  ],
+
+  "waiting_list": [
+    {
+      "id": 1,
+      "customer_id": 11,
+      "appliance": "Microwave",
+      "problem": "Not heating",
+      "preferred_time": "09:00"
+    },
+    {
+      "id": 2,
+      "customer_id": 12,
+      "appliance": "AC",
+      "problem": "Not cooling",
+      "preferred_time": null
+    },
+    {
+      "id": 3,
+      "customer_id": 13,
+      "appliance": "Washing Machine",
+      "problem": "Excessive vibration",
+      "preferred_time": "10:00"
+    },
+    {
+      "id": 4,
+      "customer_id": 14,
+      "appliance": "Refrigerator",
+      "problem": "Water leakage",
+      "preferred_time": null
+    }
+  ]
+}
