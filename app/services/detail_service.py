@@ -21,6 +21,12 @@ from app.schemas.details import (
     DetailAction,
 )
 
+from app.services.detail_workflow import (
+    DetailWorkflow
+)
+
+from app.schemas.rag import RAGResult
+
 from app.schemas.documents import CallTranscript, TranscriptMessage, ExtractedDetails
 
 logger = logging.getLogger(__name__)
@@ -30,12 +36,16 @@ settings = get_settings()
 
 class DetailService:
 
-    def __init__(self, conversation_service=None):
-
+    def __init__(self,conversation_service=None,rag_service=None):
         self.conversation_service = (
             conversation_service
             if conversation_service is not None
             else ConversationService()
+        )
+
+        self.detail_workflow = DetailWorkflow(
+            conversation_service=self.conversation_service,
+            rag_service=rag_service
         )
 
         self.log_repository = LogRepository()
@@ -228,27 +238,37 @@ class DetailService:
     # ======================================
 
     @traceable(
-        name="detail_service.execute",
-        run_type="chain",
-        tags=["detail-service", "simulation"],
+    name="detail_service.execute",
+    run_type="chain",
+    tags=["detail-service", "simulation"]
     )
     def execute(self, request: DetailExecutionInput) -> DetailExecutionResult:
 
-        context = self.get_booking_context(request.visit_id)
+        context = self.get_booking_context(
+            request.visit_id
+        )
 
         state = self.conversation_service.start(
             run_id=request.run_id,
+
             visit_id=context["visit_id"],
+
             customer_id=context["customer_id"],
+
             appliance=context["appliance"],
+
             original_time=context["original_time"],
-            initial_intent=request.initial_intent,
+
+            initial_intent=request.initial_intent
         )
 
-        state = self.conversation_service.run(state, request.responses)
-
-        remaining_responses = (
-            request.responses[state.turn_count :] if state.paused_for_rag else []
+        state, rag_results = self.detail_workflow.run(
+            state,
+            request.responses
         )
 
-        return self.persist_result(state, remaining_responses)
+        result = self.persist_result(state)
+
+        result.rag_results = rag_results
+
+        return result

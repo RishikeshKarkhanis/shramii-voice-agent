@@ -3,6 +3,8 @@ from datetime import time
 
 from pydantic import BaseModel, Field
 
+from app.schemas.rag import RAGResult
+
 # ==========================================
 # CUSTOMER INTENT
 # ==========================================
@@ -252,6 +254,8 @@ class DetailExecutionResult(BaseModel):
     extracted_details_id: str | None = None
 
     logging_error: str | None = None
+
+    rag_results: list[RAGResult] = Field(default_factory=list)
 
 
 class DetailConversationState(BaseModel):
