@@ -28,4 +28,4 @@ dnspython
 
 # Testing
 pytest
-httpx
+httpxstreamlit
