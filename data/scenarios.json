@@ -30,8 +30,8 @@
       "visit_id": 5,
       "scenario": "occupied_slot",
       "call_responses": ["3"],
-      "detail_responses": ["My washing machine is leaking.", "Near Annapurna Temple.", "I want the 2 PM slot."],
-      "alternative_responses": ["3 PM works for me."]
+      "detail_responses": ["My washing machine is leaking.", "Near Annapurna Temple.", "I want the 12 PM slot."],
+      "alternative_responses": ["The first option works for me."]
     },
     {
       "visit_id": 6,

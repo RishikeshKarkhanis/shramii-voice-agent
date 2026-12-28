@@ -219,3 +219,25 @@ def test_valid_response_after_retry(agent):
     assert second.intent == CallIntent.CONFIRM
 
     assert second.next_action == CallAction.DETAIL_AGENT
+
+
+@pytest.mark.parametrize(
+    "response,expected",
+    [
+        ("Do not call me again", True),
+        ("DO NOT CALL ME AGAIN", True),
+        ("Don't call me again", True),
+        ("Stop calling me", True),
+        ("Mujhe dobara call mat karna", True),
+        ("मुझे दोबारा कॉल मत करना", True),
+        ("Do   not call me again", True),
+        ("Please confirm my appointment", False),
+        ("1", False),
+        ("", False),
+    ],
+)
+def test_opt_out_normalization(response, expected):
+
+    agent = CallingAgent()
+
+    assert agent.is_opt_out(response) == expected

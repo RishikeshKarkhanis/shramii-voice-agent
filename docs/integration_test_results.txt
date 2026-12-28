@@ -1,0 +1,61 @@
+============================================================
+SHRAMII SIMULATION INTEGRATION VERIFICATION
+============================================================
+Run ID: SIM-5C592E943A8F
+
+1. SIMULATION REPORT
+------------------------------------------------------------
+[PASS] Simulation completed successfully
+[PASS] All 10 customer workflows completed
+[PASS] No failed customer workflows
+[PASS] total_confirmed: 2 (expected 2)
+[PASS] total_cancelled: 2 (expected 2)
+[PASS] total_rescheduled: 1 (expected 1)
+[PASS] total_pending: 1 (expected 1)
+[PASS] total_opted_out: 1 (expected 1)
+[PASS] total_handoffs: 3 (expected 3)
+[PASS] total_waitlist_allocated: 3 (expected 3)
+[PASS] 11 final active appointments
+
+2. POSTGRESQL VERIFICATION
+------------------------------------------------------------
+[FAIL] 11 active appointments in PostgreSQL
+[PASS] No technician double bookings
+[PASS] No duplicate active visit allocations
+[PASS] Cancelled appointments have no active slots
+[FAIL] 0 call responses persisted
+[FAIL] Call responses recorded for all 10 visits
+[FAIL] Invalid DTMF response persisted
+[FAIL] No-answer response persisted
+[FAIL] Customer opt-out preference persisted
+[FAIL] Three waiting-list customers allocated
+[FAIL] One customer remains on waiting list
+
+3. MONGODB VERIFICATION
+------------------------------------------------------------
+[PASS] 10 calling transcripts saved
+[PASS] 7 detail transcripts saved
+[PASS] 7 extracted JSON documents saved
+[PASS] 10 decision logs saved
+[PASS] 3 human handoffs saved
+[PASS] 3 waiting-list allocations logged
+[PASS] Burning smell escalated with high priority
+[PASS] Unknown repair cost escalated correctly
+[PASS] Ambiguous preferred time escalated correctly
+
+HUMAN HANDOFF RECORDS
+Visit 4 | ambiguous_response | normal
+Reason: Customer responses exhausted before required details could be collected
+
+Visit 6 | urgent_safety | high
+Reason: Customer reported a burning smell from the appliance.
+
+Visit 7 | unknown_faq | normal
+Reason: FAQ answer unavailable in knowledge base
+
+
+============================================================
+Passed: 23
+Failed: 8
+============================================================
+INTEGRATION VERIFICATION FAILED

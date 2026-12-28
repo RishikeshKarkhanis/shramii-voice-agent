@@ -65,8 +65,8 @@ class CallingAgent:
     # ======================================
 
     def is_opt_out(self, response: str) -> bool:
-
-        return any(phrase in response for phrase in self.OPT_OUT_PHRASES)
+        normalized = " ".join(response.casefold().split())
+        return any(phrase.casefold() in normalized for phrase in self.OPT_OUT_PHRASES)
 
     # ======================================
     # INTERPRET RESPONSE
@@ -111,11 +111,10 @@ class CallingAgent:
     # ======================================
 
     @traceable(
-    name="calling_agent.process",
-    run_type="chain",
-    tags=["calling-agent", "deterministic"]
-)
-
+        name="calling_agent.process",
+        run_type="chain",
+        tags=["calling-agent", "deterministic"],
+    )
     def process(self, call: CallInput) -> CallResult:
 
         # ----------------------------------

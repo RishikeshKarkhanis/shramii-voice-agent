@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/rishikeshkarkhanis/Programming/shramii-voice-agent
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, langsmith-0.18.3
+collected 233 items
+
+tests/test_alternative.py ........                                       [  3%]
+tests/test_batch_workflow.py ..........                                  [  7%]
+tests/test_calling.py ..........................................         [ 25%]
+tests/test_calling_node.py .............                                 [ 31%]
+tests/test_conversation.py .........                                     [ 35%]
+tests/test_decision_logging.py .........                                 [ 39%]
+tests/test_decision_node.py ...................                          [ 47%]
+tests/test_decision_service.py ..............                            [ 53%]
+tests/test_detail.py ......................                              [ 62%]
+tests/test_detail_node.py ............                                   [ 67%]
+tests/test_graph_state.py ........                                       [ 71%]
+tests/test_graph_workflow.py ..............                              [ 77%]
+tests/test_handoff_node.py .........                                     [ 81%]
+tests/test_rag_node.py ............                                      [ 86%]
+tests/test_rag_validator.py .............                                [ 91%]
+tests/test_waiting_list.py ...................                           [100%]
+
+======================== 233 passed, 1 warning in 1.39s ========================
