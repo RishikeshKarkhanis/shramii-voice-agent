@@ -1,0 +1,31 @@
+# Backend
+fastapi
+uvicorn[standard]
+
+# Configuration and validation
+python-dotenv
+pydantic
+pydantic-settings
+
+# AI and orchestration
+langchain
+langchain-core
+langchain-google-genai
+langchain-community
+langgraph
+langsmith
+
+# RAG
+faiss-cpu
+
+# PostgreSQL
+sqlalchemy
+psycopg[binary]
+
+# MongoDB
+pymongo
+dnspython
+
+# Testing
+pytest
+httpx
